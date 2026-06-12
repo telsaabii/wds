@@ -1,0 +1,271 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Wafica Design — luxury wedding & event studio.
+ * Editorial, restrained, gold-accented. Two type families only.
+ */
+
+@theme {
+  --color-ivory: #fbf6f1;
+  --color-champagne: #f6ece1;
+  --color-blush: #f3e0dc;
+  --color-blush-deep: #e7c4bd;
+  --color-espresso: #2a2018;
+  --color-taupe: #7a6e5f;
+  --color-gold: #b08d57;
+  --color-gold-deep: #97743f;
+  --color-gold-glow: #d8b87e;
+  --color-rose: #c98a82;
+  --color-line: rgba(176, 141, 87, 0.22);
+
+  --color-background: #fbf6f1;
+  --color-foreground: #2a2018;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 18px 50px -24px rgba(152, 116, 63, 0.35);
+}
+
+:root {
+  --radius: 4px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: 0.1px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .lux-container {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .lux-container {
+      padding-inline: 64px;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-gold);
+  }
+
+  .lux-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: 32px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: all 300ms var(--ease-lux);
+    border: 1px solid transparent;
+  }
+
+  .lux-btn-primary {
+    background: var(--color-gold);
+    color: var(--color-ivory);
+    box-shadow: var(--shadow-soft);
+  }
+  .lux-btn-primary:hover {
+    background: var(--color-gold-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 24px 60px -22px rgba(152, 116, 63, 0.5);
+  }
+
+  .lux-btn-ghost {
+    background: transparent;
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .lux-btn-ghost:hover {
+    background: var(--color-gold);
+    color: var(--color-ivory);
+    transform: translateY(-2px);
+  }
+
+  .lux-btn-ghost-light {
+    background: transparent;
+    border-color: rgba(251, 248, 243, 0.6);
+    color: var(--color-ivory);
+  }
+  .lux-btn-ghost-light:hover {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    transform: translateY(-2px);
+  }
+
+  /* Animated gold underline link */
+
+
+  .lux-link {
+    position: relative;
+    display: inline-block;
+    color: var(--color-espresso);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .lux-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms var(--ease-lux);
+  }
+  .lux-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .img-frame {
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+  }
+  .img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-lux);
+  }
+  .img-frame:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms var(--ease-lux), transform 700ms var(--ease-lux);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image clip wipe reveal */
+.reveal-img img {
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.06);
+  transition: clip-path 900ms var(--ease-lux), transform 900ms var(--ease-lux);
+}
+.reveal-img.is-visible img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transform: none; transition: opacity 400ms ease; }
+  .reveal-img img { clip-path: none; transform: none; transition: opacity 400ms ease; }
+  * { animation-duration: 0.001ms !important; }
+}
+
+/* Hero opening animation */
+@keyframes hero-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-img-anim {
+  animation: hero-zoom 9000ms var(--ease-lux) forwards;
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 1100ms var(--ease-lux) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-img-anim, .hero-rise { animation: none; opacity: 1; transform: none; }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Auto-scrolling testimonial marquee */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  width: max-content;
+  animation: marquee-x 55s linear infinite;
+  will-change: transform;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  padding-block: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
