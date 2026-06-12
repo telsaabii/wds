@@ -6,8 +6,9 @@ import work4 from "@/assets/work-4.jpg";
 import work5 from "@/assets/work-5.jpg";
 import work6 from "@/assets/work-6.jpg";
 import work7 from "@/assets/work-7.jpg";
-import waficaImg from "@/assets/wafica.png.asset.json";
-import wdLogo from "@/assets/wd-logo-gold.png.asset.json";
+import waficaImg from "@/assets/wafica.png";
+import wdLogo from "@/assets/wd-logo.png";
+import wdLogoGold from "@/assets/wd-logo-gold.png";
 import heroVideo from "@/assets/hero-video.mp4";
 
 export const WHATSAPP_URL =
@@ -39,7 +40,8 @@ export const images = {
   work5,
   work6,
   work7,
-  wafica: waficaImg.url,
-  logo: wdLogo.url,
+  wafica: waficaImg,
+  logo: wdLogoGold,
+  logoDark: wdLogo,
   heroVideo: heroVideo,
 };

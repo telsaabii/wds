@@ -142,17 +142,6 @@ function Contact() {
               </a>
             </li>
           </ul>
-
-          <div className="mt-12 border-t border-line pt-10">
-            <p className="eyebrow text-taupe">Studio Hours</p>
-            <p className="mt-3 max-w-sm leading-relaxed text-taupe">
-              Monday to Saturday, by appointment. Every inquiry is read and answered personally,
-              usually within a day.
-            </p>
-            <p className="mt-6 font-display text-[clamp(20px,2.4vw,26px)] italic leading-snug text-espresso">
-              Let's begin with a conversation.
-            </p>
-          </div>
         </div>
 
 
@@ -169,6 +158,12 @@ function Contact() {
             </div>
           ) : (
             <form onSubmit={onSubmit} className="max-w-xl space-y-7">
+              <div className="mb-2">
+                <p className="eyebrow text-gold">Send an Inquiry</p>
+                <p className="mt-3 max-w-sm leading-relaxed text-taupe">
+                  Tell us a little about your celebration and we'll be in touch.
+                </p>
+              </div>
               <Field label="Name" name="name" required />
               <Field label="Phone" name="phone" type="tel" required />
               <div className="group relative pt-6">
